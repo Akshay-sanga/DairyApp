@@ -6,7 +6,6 @@ import Icon from '@react-native-vector-icons/ionicons';
 const App = () => {
   return (
     <SafeAreaView>
-      <Icon name='home' size={24} color='black' />
       <Text>App</Text>
     </SafeAreaView>
   )
