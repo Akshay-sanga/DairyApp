@@ -16,22 +16,11 @@ const GuestHomeScreen = () => {
         { id: '6', name: 'Mike', age: '25', city: 'Tokyo' },
         { id: '7', name: 'John', age: '28', city: 'New York' },
         { id: '8', name: 'Sarah', age: '32', city: 'London' },
-        { id: '9', name: 'Mike', age: '25', city: 'Tokyo' },
-        { id: '10', name: 'John', age: '28', city: 'New York' },
-        { id: '11', name: 'Sarah', age: '32', city: 'London' },
-        { id: '12', name: 'Mike', age: '25', city: 'Tokyo' },
-        { id: '13', name: 'John', age: '28', city: 'New York' },
-        { id: '14', name: 'Sarah', age: '32', city: 'London' },
-        { id: '15', name: 'Mike', age: '25', city: 'Tokyo' },
-        { id: '16', name: 'John', age: '28', city: 'New York' },
-        { id: '17', name: 'Sarah', age: '32', city: 'London' },
-        { id: '18', name: 'Mike', age: '25', city: 'Tokyo' },
-        { id: '19', name: 'John', age: '28', city: 'New York' },
-        { id: '20', name: 'Sarah', age: '32', city: 'London' },
-        { id: '21', name: 'Mike', age: '25', city: 'Tokyo' },
-        { id: '22', name: 'John', age: '28', city: 'New York' },
-        { id: '23', name: 'Sarah', age: '32', city: 'London' },
-        { id: '24', name: 'Mike', age: '25', city: 'Tokyo' },
+        { id: '9', name: 'Sarah', age: '32', city: 'London' },
+        { id: '10', name: 'Sarah', age: '32', city: 'London' },
+
+
+
     ]
 
     // Banner Component
@@ -73,7 +62,7 @@ const GuestHomeScreen = () => {
         <View style={{ flex: 1 }}>
             <HomeHeader />
             <View style={styles.container}>
-                <FlatList
+                {/* <FlatList
                     data={tableData}
                     keyExtractor={(item) => item.id}
                     renderItem={({ item }) => <TableRow item={item} />}
@@ -86,6 +75,23 @@ const GuestHomeScreen = () => {
                     }
                     // Footer at bottom
                     ListFooterComponent={<Footer />}
+                    // Styling
+                    contentContainerStyle={styles.flatListContent}
+                    showsVerticalScrollIndicator={false}
+                /> */}
+
+                <FlatList
+                    data={tableData}
+                    keyExtractor={(item) => item.id}
+                    renderItem={({ item }) => <TableRow item={item} />}
+                    // Banner at top
+                    ListHeaderComponent={
+                        <>
+                            <BannerSection />
+                            <TableHeader />
+                        </>
+                    }
+
                     // Styling
                     contentContainerStyle={styles.flatListContent}
                     showsVerticalScrollIndicator={false}

@@ -1,10 +1,7 @@
-
-
-
 import { View, Text } from 'react-native';
 import React from 'react';
 import LoginScreen from '../screens/Auth/LoginScreen';
-import SplashScreen from '../splash/SplashScreen';
+import SplashScreen from '../screens/splash/SplashScreen';
 import LoginRegisterScreen from '../screens/Auth/LoginRegisterScreen';
 import RegisterScreen from '../screens/Auth/RegisterScreen';
 import AboutScreen from '../screens/About/AboutScreen';
@@ -17,30 +14,22 @@ import Settings from '../screens/Settings/Settings';
 import CustomDrawerContent from '../components/Drawer/CustomDrawerContent';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { screenWidth } from '../utils/context';
+import DrawerNavigation from './DrawerNavigation';
+import { navigationRef } from '../utils/NavigationUtils';
 
 const Stack = createStackNavigator();
 const Drawer = createDrawerNavigator();
 // ✅ Add LoginRegisterScreen to AuthNavigation
 const AuthNavigation = () => {
     return (
-        <Drawer.Navigator drawerContent={(props) => <CustomDrawerContent {...props} />}
-            screenOptions={{
-                headerShown: false,
-                drawerStyle: {
-                    backgroundColor: '#111C43',
-                    width: screenWidth * 45
-                },
-                drawerActiveTintColor: '#fff',
-                drawerInactiveTintColor: '#ccc',
 
-            }}
-        >
+        <Stack.Navigator screenOptions={{ headerShown: false, }}>
+            <Stack.Screen name='DrawerNavigation' component={DrawerNavigation} />
 
-            <Drawer.Screen name='TabRoutes' component={TabRoutes} />
+        </Stack.Navigator>
 
-            <Drawer.Screen name='Settings' component={Settings} />
 
-        </Drawer.Navigator >
+
     );
 };
 
@@ -62,13 +51,14 @@ const MainNavigation = () => {
             <Stack.Screen name="Splash" component={SplashScreen} />
             <Stack.Screen name="NonAuthNavigation" component={NonAuthNavigation} />
             <Stack.Screen name="AuthNavigation" component={AuthNavigation} />
+            {/* <Stack.Screen name="Setting" component={Settings} /> */}
         </Stack.Navigator>
     );
 };
 
 const AllRoutes = () => {
     return (
-        <NavigationContainer>
+        <NavigationContainer ref={navigationRef}>
             <MainNavigation />
         </NavigationContainer>
     );

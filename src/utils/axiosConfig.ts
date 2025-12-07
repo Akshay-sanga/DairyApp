@@ -3,8 +3,7 @@ import axios from 'axios';
 import { getData } from './storage';
 
 const api = axios.create({
-  // baseURL: 'https://vehicle-inspection-nine.vercel.app/api',
-  // baseURL: 'http://192.168.31.135:3000/api/',
+  
   baseURL : "https://dairy.productionhouse.store/api/",
   headers: {
     'Content-Type': 'application/json',

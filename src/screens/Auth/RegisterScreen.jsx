@@ -11,11 +11,11 @@ import adminStore from '../../Zustand/stores/adminStore';
 
 export default function RegisterScreen() {
     const navigation = useNavigation();
-    const [name, setName] = useState('ak');
-    const [email, setEmail] = useState('ak@gmail.com');
-    const [password, setPassword] = useState('123456');
-    const [mobile, setMobile] = useState('8360877749');
-    const [accountNo, setAccountNo] = useState('146');
+    const [name, setName] = useState('');
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [mobile, setMobile] = useState('');
+    const [accountNo, setAccountNo] = useState('');
 
     const {
         adminList,
@@ -40,43 +40,6 @@ export default function RegisterScreen() {
         setSelectedAdmin(item.value);
         console.log('Selected Admin:', item);
     };
-
-    // const handleSubmit = async () => {
-    //     // Validation
-    //     if (!name || !email || !password || !mobile || !accountNo || !selectedAdminId) {
-    //         Alert.alert('Error', 'All fields are required');
-    //         return;
-    //     }
-
-    //     const userData = {
-    //         name,
-    //         email,
-    //         password,
-    //         mobile,
-    //         accountNo,
-    //         selectedAdminId
-    //     };
-
-    //     try {
-    //         const response = await registerUser(userData);
-    //         console.log('response registered successfully:', response);
-    //         console.log('token registered successfully:', response.data.token);
-
-    //         if (response.status) {
-    //             set('token', response.data.token)
-    //             set('user', response.data.user)
-    //             navigation.replace('HomeScreen');
-
-    //         } else {
-    //             Alert.alert('Error', response.message);
-    //         }
-    //     } catch (error) {
-    //         console.error('Error registering user:', error);
-    //         Alert.alert('Error', 'Failed to register user. Please try again.');
-    //     }
-    // };
-
-
 
     const handleSubmit = async () => {
         if (!name || !email || !password || !mobile || !accountNo || !selectedAdminId) {

@@ -3,11 +3,12 @@ import React from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import Icon from '@react-native-vector-icons/ionicons';
+import AllRoutes from './src/navigation/AllRoutes';
+
 const App = () => {
   return (
-    <SafeAreaView>
-      <Text>App</Text>
-    </SafeAreaView>
+   <AllRoutes />
+    
   )
 }
 

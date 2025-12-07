@@ -7,19 +7,37 @@ import AntDesign from '@react-native-vector-icons/ant-design';
 import Ionicons from '@react-native-vector-icons/ionicons';
 import { RFValue } from 'react-native-responsive-fontsize';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { get, remove } from '../../utils/storage';
+import { getData, removeData } from '../../utils/storage';
 import { useNavigation } from '@react-navigation/native';
+import { CommonActions } from '@react-navigation/native';
+import { useStatusBar } from '../../hooks/useStatusBar';
 
 export default function HomeHeader() {
     const [userData, setUserData] = useState(null);
     const [token, setToken] = useState(null);
     const navigation = useNavigation();
 
-    const getUserdata = async () => {
+    useStatusBar('light-content', true, 'transparent');
+
+    const getUserdata = () => {
         try {
-            const user = await get('user');
-            const userToken = await get('token');
-            setUserData(user);
+            const user = getData('user');
+            const userToken = getData('token');
+
+            console.log("🔍 Raw User Data from storage:", user);
+            console.log("🔍 User type:", typeof user);
+            console.log("🔍 Token from storage:", userToken);
+            // ✅ Check if user is a string and parse it
+            let parsedUser = user;
+            if (typeof user === 'string') {
+                try {
+                    parsedUser = JSON.parse(user);
+                    console.log("✅ Parsed user:", parsedUser);
+                } catch (e) {
+                    console.log("❌ Failed to parse user:", e);
+                }
+            }
+            setUserData(parsedUser);
             setToken(userToken);
             console.log("User Data from storage:", user);
             console.log("Token from storage:", userToken);
@@ -32,29 +50,56 @@ export default function HomeHeader() {
         getUserdata();
     }, []);
 
-    // Handle login/profile button click
+
+
     const handlePress = () => {
         if (userData && token) {
-            // User is logged in - show profile or account screen
-            // navigation.navigate('ProfileScreen');
             console.log('User already logged in:', userData);
             Alert.alert('Profile', `Welcome, ${userData.name}!`);
         } else {
-            // User not logged in - navigate to login/register screen
-            navigation.navigate('LoginRegisterScreen');
+            // ✅ Navigate to parent stack first, then child screen
+            navigation.dispatch(
+                CommonActions.reset({
+                    index: 0,
+                    routes: [
+                        {
+                            name: 'NonAuthNavigation',
+                            state: {
+                                routes: [{ name: 'LoginRegisterScreen' }]
+                            }
+                        }
+                    ],
+                })
+            );
         }
     };
 
-    // Handle logout/clear token
-    const handleClearToken = async () => {
+
+
+    const handleClearToken = async () => {  // ✅ Make it async
         try {
-            await remove('token');
-            await remove('user');
+            removeData('token');  // ✅ Add await
+            removeData('user');  // ✅ Add await
             setToken(null);
             setUserData(null);
+
             console.log("Token and user data cleared");
             Alert.alert('Success', 'Logged out successfully');
-            navigation.replace('NonAuthNavigation');
+
+            // ✅ Use CommonActions.reset
+            navigation.dispatch(
+                CommonActions.reset({
+                    index: 0,
+                    routes: [
+                        {
+                            name: 'NonAuthNavigation',
+                            state: {
+                                routes: [{ name: 'GuestHomeScreen' }]
+                            }
+                        }
+                    ],
+                })
+            );
         } catch (error) {
             console.log("Error clearing data:", error);
         }
@@ -62,7 +107,16 @@ export default function HomeHeader() {
 
     // Open Drawer
     const openDrawer = () => {
-        navigation.openDrawer();
+        try {
+            if (navigation.openDrawer) {
+                navigation.openDrawer();
+            } else {
+                // Alternative: Use DrawerActions
+                navigation.dispatch(DrawerActions.openDrawer());
+            }
+        } catch (error) {
+            console.log('Drawer not available:', error);
+        }
     };
     return (
         <>

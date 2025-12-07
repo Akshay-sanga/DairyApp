@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import api from '../axiosConfig';
+import api from '../../utils/axiosConfig';
 
 const adminStore = create((set, get) => ({
     // States
@@ -8,6 +8,12 @@ const adminStore = create((set, get) => ({
     selectedAdminId: null,
     loading: false,
     error: null,
+
+    // ✅ Dashboard State Properties (separate from function)
+    dashboardData: [],                    // data array
+    dashboardSummary: null,               // summary stats
+    dashboardPagination: null,            // pagination meta
+    dashboardUser: null,                  // user info
 
     // Actions
     fetchAdmins: async () => {
@@ -51,13 +57,11 @@ const adminStore = create((set, get) => ({
         }
     },
 
-    // ✅ ADD THIS - Set selected admin
     setSelectedAdmin: (adminId) => {
         console.log('🎯 Setting selected admin ID:', adminId);
         set({ selectedAdminId: adminId });
     },
 
-    // ✅ ADD THIS - Get selected admin data
     getSelectedAdmin: () => {
         const { admins, selectedAdminId } = get();
         return admins.find(admin => admin.id.toString() === selectedAdminId);
@@ -71,7 +75,6 @@ const adminStore = create((set, get) => ({
         try {
             console.log('📡 Making API call to app-register-user...');
 
-            // Prepare data for API
             const requestData = {
                 name: userData.name,
                 email: userData.email,
@@ -114,7 +117,6 @@ const adminStore = create((set, get) => ({
                 loading: false,
             });
 
-            // Return error for component to handle
             throw {
                 message: errorMessage,
                 response: error.response,
@@ -122,21 +124,123 @@ const adminStore = create((set, get) => ({
         }
     },
 
-    // ✅ ADD THIS - Clear selected admin
     clearSelectedAdmin: () => {
         set({ selectedAdminId: null });
     },
 
-    // ✅ ADD THIS - Reset store
+    // User Login
+    loginUser: async (userData) => {
+        console.log('Login Start', userData)
+        set({ loading: true, error: null })
+        try {
+            console.log('📡 Making API call to app-login-user...')
+            const response = await api.post('app-login-user', userData)
+            console.log('✅ Login Response Admin Store Screen:', response.data)
+
+            if (response.data.status_code === 200) {
+                console.log('✅ User logged in successfully')
+                set({ loading: false })
+                return {
+                    status: true,
+                    message: response.data.message,
+                    data: response.data.data
+                }
+            }
+            else {
+                set({ loading: false })
+                return {
+                    status: false,
+                    message: response.data.message || 'Login failed'
+                }
+            }
+
+        } catch (error) {
+            console.error('❌ Error registering user:', error);
+            console.error('❌ Error response:', error.response?.data);
+
+            const errorMessage = error.response?.data?.message ||
+                error.response?.data?.errors ||
+                'Failed to register user';
+
+            set({
+                error: errorMessage,
+                loading: false,
+            });
+
+            throw {
+                message: errorMessage,
+                response: error.response,
+            };
+        }
+    },
+
+    // ✅ RENAMED: fetchDashboardData (was dashboardData)
+    fetchDashboardData: async (page = 1, perPage = 10) => {
+        console.log('🔄 fetchDashboardData START - Page:', page, 'PerPage:', perPage);
+        set({ loading: true, error: null });
+        try {
+            console.log('📡 Making API call to app-dashboard...');
+            const response = await api.get('app-dashboard', {
+                params: {
+                    page: page,
+                    per_page: perPage
+                }
+            });
+            console.log('✅ Dashboard Data Response:', response.data);
+
+            if (response.data.status_code === 200) {
+                set({
+                    loading: false,
+                    dashboardData: response.data.data,          // ✅ updates state array
+                    dashboardSummary: response.data.summary,    // ✅ updates state
+                    dashboardPagination: response.data.pagination, // ✅ updates state
+                    dashboardUser: response.data.user,          // ✅ updates state
+                });
+                return {
+                    status: true,
+                    data: response.data.data,
+                    summary: response.data.summary,
+                    pagination: response.data.pagination,
+                    user: response.data.user,
+                };
+            } else {
+                console.error('❌ Unexpected response:', response.data);
+                set({
+                    error: 'Failed to fetch dashboard data',
+                    loading: false,
+                });
+                return {
+                    status: false,
+                    message: 'Failed to fetch dashboard data',
+                };
+            }
+        } catch (error) {
+            console.error('❌ Error fetching dashboard data:', error);
+            set({
+                error: error.response?.data?.message || 'Failed to fetch dashboard data',
+                loading: false,
+            });
+            return {
+                status: false,
+                message: error.response?.data?.message || 'Failed to fetch dashboard data',
+            };
+        }
+    },
+
+    // Reset store
     resetStore: () => {
         set({
             admins: [],
             adminList: [],
             selectedAdminId: null,
+            dashboardData: [],
+            dashboardSummary: null,
+            dashboardPagination: null,
+            dashboardUser: null,
             loading: false,
             error: null,
         });
-    },
+    }
 }));
 
 export default adminStore;
