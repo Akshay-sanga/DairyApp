@@ -84,6 +84,7 @@ const CustomDropdown = ({
                     <AntDesign
                         name="down"
                         size={14}
+                        style={{ marginRight: '20' }}
                         color={isOpen ? '#111C43' : '#666'}
                     />
                 </Animated.View>
@@ -117,7 +118,7 @@ const CustomDropdown = ({
                                     style={styles.closeBtn}
                                     hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                                 >
-                                    <AntDesign name="close" size={24} color="#333" />
+                                    <AntDesign name="close" size={20} color="#333" />
                                 </TouchableOpacity>
                             </View>
 
@@ -172,22 +173,25 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        paddingHorizontal: 12,
+        paddingHorizontal: 5,
         paddingVertical: 14,
-        borderWidth: 1,
+        // borderWidth: 1,
         borderColor: '#ddd',
-        borderRadius: 8,
-        backgroundColor: '#fff',
+        // borderRadius: 8,
+        // backgroundColor: '#fff',
+        // backgroundColor: '#e9e2dc83',
     },
-    dropdownOpen: {
-        borderColor: '#111C43',
-        borderWidth: 2,
-    },
+    // dropdownOpen: {
+    //     borderColor: '#111C43',
+    //     borderWidth: 2,
+    // },
     dropdownText: {
-        fontSize: RFValue(13),
+        fontSize: RFValue(12),
         color: '#333',
         flex: 1,
+        fontFamily: 'Poppins-Italic',
     },
+
     placeholderText: {
         color: '#999',
     },

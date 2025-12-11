@@ -11,7 +11,6 @@
   },
   "dependencies": {
     "@react-native-community/blur": "^4.4.1",
-    "@react-native-community/datetimepicker": "^8.5.1",
     "@react-native-vector-icons/ant-design": "^12.3.0",
     "@react-native-vector-icons/fontawesome6": "^12.2.0",
     "@react-native-vector-icons/ionicons": "^12.3.0",
@@ -26,7 +25,7 @@
     "react": "19.1.1",
     "react-native": "0.82.1",
     "react-native-circular-progress-indicator": "^4.4.2",
-    "react-native-gesture-handler": "^2.29.0",
+    "react-native-gesture-handler": "^2.29.1",
     "react-native-linear-gradient": "^2.8.3",
     "react-native-mmkv": "^4.0.0",
     "react-native-nitro-modules": "^0.31.3",

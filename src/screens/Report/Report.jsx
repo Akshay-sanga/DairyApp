@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import CommonHeader from '../../components/CommonHeader/CommonHeader'
 import { screenHeight, screenWidth } from '../../utils/context'
 import { RFPercentage, RFValue } from 'react-native-responsive-fontsize'
-import DateTimePicker from '@react-native-community/datetimepicker';
+// import DateTimePicker from '@react-native-community/datetimepicker';
 
 
 const Report = () => {
@@ -40,7 +40,7 @@ const Report = () => {
                             <View style={styles.startDate}>
                                 <Button onPress={() => setShowStartPicker(true)} title="Start Date" style={styles.btn} />
                                 <Text style={styles.text}>{startDate.toDateString()}</Text>
-                                {showStartPicker && (
+                                {/* {showStartPicker && (
                                     <DateTimePicker
                                         value={startDate}
                                         mode="date"
@@ -48,20 +48,20 @@ const Report = () => {
                                         onChange={onChangeStart}
 
                                     />
-                                )}
+                                )} */}
                             </View>
                             {/* End Date Input */}
                             <View style={styles.startDate}>
                                 <Button onPress={() => setShowEndPicker(true)} title="End Date" style={styles.btn} />
                                 <Text style={styles.text}>{endDate.toDateString()}</Text>
-                                {showEndPicker && (
+                                {/* {showEndPicker && (
                                     <DateTimePicker
                                         value={endDate}
                                         mode="date"
                                         display="calendar" // Android native calendar picker
                                         onChange={onChangeEnd}
                                     />
-                                )}
+                                )} */}
                             </View>
                         </View>
                         <View>

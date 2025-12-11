@@ -81,7 +81,7 @@ const DrawerNavigation = () => {
                     ),
                 }}
             />
-            <Drawer.Screen
+            {/* <Drawer.Screen
                 name="LoginDemo"
                 component={LoginDemoScreen}
                 options={{
@@ -90,7 +90,7 @@ const DrawerNavigation = () => {
                         <Text>⚙️</Text>
                     ),
                 }}
-            />
+            /> */}
         </Drawer.Navigator>
 
     )
